@@ -163,7 +163,7 @@ const AboutSection = ({ settings }) => {
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>About the Partnership</h2>
         <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#065f46" }}>
-          The Kenya–China Renewable Energy Partnership focuses on strengthening collaboration across key areas:
+          Theeeeeeee Kenya–China Renewable Energy Partnership focuses on strengthening collaboration across key areas:
         </p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

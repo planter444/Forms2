@@ -196,7 +196,7 @@ const WriNav = ({ settings, overHero = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
-  const primaryColor = overHero ? "#ffffff" : "#059669";
+  const primaryColor = overHero ? "#ffffff" : "#8bc046";
   const textColor = overHero ? "#ffffff" : "#064e3b";
   const backgroundColor = "#f0fdf4";
   const borderColor = overHero ? "rgba(255,255,255,0.3)" : "#a7f3d0";

@@ -942,7 +942,7 @@ const RegistrationSection = ({ settings, theme }) => {
             className="inline-block px-8 py-4 rounded-full text-lg font-bold text-white transition hover:scale-105 hover:shadow-lg"
             style={{ backgroundColor: "#ffffff", color: backgroundColor }}
           >
-            {registration.buttonText || "Register Now"}
+            {registration.buttonText || "Event Details"}
           </a>
         </div>
       </section>

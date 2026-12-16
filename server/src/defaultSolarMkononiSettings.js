@@ -376,7 +376,7 @@ export const defaultSolarMkononiSettings = {
     enabled: true,
     title: "Register as a Stakeholder",
     description: "Join our network of renewable energy providers and partners",
-    buttonText: "Register Now",
+    buttonText: "Event Details",
     link: "https://ussd.kerea.org",
     backgroundColor: "#15803d",
     backgroundPattern: "wave",

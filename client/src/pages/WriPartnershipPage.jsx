@@ -163,7 +163,7 @@ const AboutSection = ({ settings }) => {
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>About the Partnership</h2>
         <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#065f46" }}>
-          Theeeeeeee Kenya–China Renewable Energy Partnership focuses on strengthening collaboration across key areas:
+          The Kenya–China Renewable Energy Partnership focuses on strengthening collaboration across key areas:
         </p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -879,7 +879,7 @@ const WriPartnershipPage = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Events</h2>
             <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#065f46" }}>
-              Stay updated on upcoming Kenya–China partnership events and activities.
+              Stay informed about upcoming events, business opportunities, partnership engagements and activities connecting Kenya and China.
             </p>
           </div>
           {events.length === 0 ? (
@@ -1398,8 +1398,16 @@ const WriPartnershipPage = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {businesses.map((business) => (
                 <div key={business.id} className="rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-all" style={{ backgroundColor: "#f0fdf4", borderColor: "#a7f3d0" }}>
-                  {business.logo_url && (
+                  {business.logo_url ? (
                     <img src={business.logo_url} alt={business.name} className="h-20 w-20 object-contain" />
+                  ) : business.icon_name ? (
+                    <div className="h-20 w-20 flex items-center justify-center rounded-xl text-4xl" style={{ backgroundColor: "#e0f2f1" }}>
+                      {{solar: '☀️', cooking: '🍳', battery: '🔋', factory: '🏭', consulting: '💼', research: '🔬', media: '📺', finance: '💰', distribution: '📦', installation: '🔧', agriculture: '🌾', water: '💧', electrical: '⚡', government: '🏛️', ngo: '🤝', university: '🎓', biogas: '♻️', mobility: '🚗', grid: '🔌', pure: '⚡', efficiency: '♻️', crosscutting: '🌐', default: '📋'}[business.icon_name] || '📋'}
+                    </div>
+                  ) : (
+                    <div className="h-20 w-20 flex items-center justify-center rounded-xl text-4xl" style={{ backgroundColor: "#e0f2f1" }}>
+                      📋
+                    </div>
                   )}
                   <h3 className="mt-4 text-lg font-semibold" style={{ color: "#064e3b" }}>{business.name}</h3>
                   <p className="mt-1 text-sm" style={{ color: "#065f46" }}>{business.country}</p>
@@ -1412,7 +1420,7 @@ const WriPartnershipPage = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-block rounded-full px-6 py-2 text-sm font-semibold text-white transition hover:scale-105"
-                      style={{ backgroundColor: "#059669" }}
+                      style={{ backgroundColor: "#8bc046" }}
                     >
                       Visit Website
                     </a>

@@ -697,7 +697,7 @@ router.get("/admin/businesses", async (req, res) => {
 
 router.post("/admin/businesses", async (req, res) => {
   try {
-    const { name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, website_url, contact_email, contact_phone, is_approved } = req.body;
+    const { name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, icon_name, website_url, contact_email, contact_phone, is_approved } = req.body;
     
     if (!name || !country || !technology || !organisation_type || !nature_of_business || !partnership_interest) {
       return res.status(400).json({ error: "Missing required fields" });
@@ -705,10 +705,10 @@ router.post("/admin/businesses", async (req, res) => {
     
     const result = await pool.query(
       `INSERT INTO wri_businesses 
-       (name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, website_url, contact_email, contact_phone, is_approved)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+       (name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, icon_name, website_url, contact_email, contact_phone, is_approved)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
        RETURNING *`,
-      [name, country, technology, organisation_type, nature_of_business, partnership_interest, description || "", logo_url || "", website_url || "", contact_email || "", contact_phone || "", is_approved !== undefined ? is_approved : false]
+      [name, country, technology, organisation_type, nature_of_business, partnership_interest, description || "", logo_url || "", icon_name || "", website_url || "", contact_email || "", contact_phone || "", is_approved !== undefined ? is_approved : false]
     );
     
     res.status(201).json(result.rows[0]);
@@ -721,14 +721,14 @@ router.post("/admin/businesses", async (req, res) => {
 router.put("/admin/businesses/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, website_url, contact_email, contact_phone, is_approved } = req.body;
+    const { name, country, technology, organisation_type, nature_of_business, partnership_interest, description, logo_url, icon_name, website_url, contact_email, contact_phone, is_approved } = req.body;
     
     const result = await pool.query(
       `UPDATE wri_businesses 
        SET name = $1, country = $2, technology = $3, organisation_type = $4, nature_of_business = $5, partnership_interest = $6, 
-           description = $7, logo_url = $8, website_url = $9, contact_email = $10, contact_phone = $11, is_approved = $12, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $13 RETURNING *`,
-      [name, country, technology, organisation_type, nature_of_business, partnership_interest, description || "", logo_url || "", website_url || "", contact_email || "", contact_phone || "", is_approved !== undefined ? is_approved : false, id]
+           description = $7, logo_url = $8, icon_name = $9, website_url = $10, contact_email = $11, contact_phone = $12, is_approved = $13, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $14 RETURNING *`,
+      [name, country, technology, organisation_type, nature_of_business, partnership_interest, description || "", logo_url || "", icon_name || "", website_url || "", contact_email || "", contact_phone || "", is_approved !== undefined ? is_approved : false, id]
     );
     
     if (!result.rowCount) {

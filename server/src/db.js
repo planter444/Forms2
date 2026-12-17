@@ -278,6 +278,7 @@ export const initializeDatabase = async () => {
         partnership_interest TEXT NOT NULL,
         description TEXT DEFAULT '',
         logo_url TEXT DEFAULT '',
+        icon_name TEXT DEFAULT '',
         website_url TEXT DEFAULT '',
         contact_email TEXT DEFAULT '',
         contact_phone TEXT DEFAULT '',

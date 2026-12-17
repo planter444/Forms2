@@ -77,6 +77,7 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
     description: "",
     website_url: "",
     logo_url: "",
+    icon_name: "",
     contact_email: "",
     contact_phone: "",
     is_approved: false
@@ -834,6 +835,7 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
           partnership_interest: "",
           description: "",
           logo_url: "",
+          icon_name: "",
           website_url: "",
           contact_email: "",
           contact_phone: "",
@@ -1675,6 +1677,47 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                 className="w-full rounded-lg border px-3 py-2 text-sm"
                 style={{ borderColor: palette.borderColor, backgroundColor: palette.surfaceMuted }}
               />
+              <div>
+                <label className="block text-sm mb-1" style={{ color: palette.textColor }}>Icon (fallback if no logo)</label>
+                <div className="flex items-center gap-3">
+                  <select
+                    value={businessForm.icon_name}
+                    onChange={(e) => setBusinessForm({ ...businessForm, icon_name: e.target.value })}
+                    className="flex-1 rounded-lg border px-3 py-2 text-sm"
+                    style={{ borderColor: palette.borderColor, backgroundColor: palette.surfaceMuted }}
+                  >
+                    <option value="">Select an icon</option>
+                    <option value="solar">☀️ Solar Energy</option>
+                    <option value="cooking">🍳 Clean Cooking</option>
+                    <option value="battery">🔋 Energy Storage</option>
+                    <option value="factory">🏭 Manufacturing</option>
+                    <option value="consulting">💼 Consultancy</option>
+                    <option value="research">🔬 Research & Innovation</option>
+                    <option value="media">📺 Media</option>
+                    <option value="finance">💰 Financing & Investment</option>
+                    <option value="distribution">📦 Distribution & Supply</option>
+                    <option value="installation">🔧 Installation & EPC</option>
+                    <option value="agriculture">🌾 Agriculture</option>
+                    <option value="water">💧 Water & Pumping</option>
+                    <option value="electrical">⚡ Electrical</option>
+                    <option value="government">🏛️ Government</option>
+                    <option value="ngo">🤝 NGO/Non-profit</option>
+                    <option value="university">🎓 University</option>
+                    <option value="biogas">♻️ Biogas</option>
+                    <option value="mobility">🚗 E-Mobility</option>
+                    <option value="grid">🔌 Mini-Grids</option>
+                    <option value="pure">⚡ PURE</option>
+                    <option value="efficiency">♻️ Energy Efficiency</option>
+                    <option value="crosscutting">🌐 Cross-cutting</option>
+                    <option value="default">📋 Default</option>
+                  </select>
+                  {businessForm.icon_name && (
+                    <span className="text-2xl" title={businessForm.icon_name}>
+                      {{solar: '☀️', cooking: '🍳', battery: '🔋', factory: '🏭', consulting: '💼', research: '🔬', media: '📺', finance: '💰', distribution: '📦', installation: '🔧', agriculture: '🌾', water: '💧', electrical: '⚡', government: '🏛️', ngo: '🤝', university: '🎓', biogas: '♻️', mobility: '🚗', grid: '🔌', pure: '⚡', efficiency: '♻️', crosscutting: '🌐', default: '📋'}[businessForm.icon_name] || '📋'}
+                    </span>
+                  )}
+                </div>
+              </div>
               <label className="flex items-center gap-2 text-sm" style={{ color: palette.textColor }}>
                 <input
                   type="checkbox"
@@ -1706,6 +1749,7 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                       partnership_interest: "",
                       description: "",
                       logo_url: "",
+                      icon_name: "",
                       website_url: "",
                       contact_email: "",
                       contact_phone: "",

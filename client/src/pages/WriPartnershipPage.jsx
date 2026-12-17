@@ -925,7 +925,7 @@ const WriPartnershipPage = () => {
                           className="mt-4 inline-block rounded-full px-6 py-2 text-sm font-semibold text-white transition hover:scale-105"
                           style={{ backgroundColor: "#059669" }}
                         >
-                          Register Now
+                          Event Details
                         </a>
                       )}
                     </div>

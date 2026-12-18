@@ -1283,6 +1283,11 @@ const WriPartnershipPage = () => {
           </div>
         </div>
       </AnimatedSection>
+
+      {showSuccessPopup && (
+        <div className="fixed inset-0 flex items-center justify-center z-50" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+          <div className="rounded-2xl border p-8 text-center max-w-md mx-4" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
+            <svg className="w-16 h-16 mx-auto mb-4" style={{ color: "#8bc046" }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <h3 className="text-2xl font-semibold mb-2" style={{ color: "#064e3b" }}>Thank You!</h3>
@@ -1291,7 +1296,7 @@ const WriPartnershipPage = () => {
               <button
                 onClick={() => setShowSuccessPopup(false)}
                 className="px-6 py-2 rounded-full font-semibold text-white transition hover:scale-105"
-                style={{ backgroundColor: "#059669" }}
+                style={{ backgroundColor: "#8bc046" }}
               >
                 Close
               </button>

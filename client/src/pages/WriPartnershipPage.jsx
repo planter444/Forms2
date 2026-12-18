@@ -488,6 +488,7 @@ const WriPartnershipPage = () => {
   const [overHero, setOverHero] = useState(true);
   const [enquiries, setEnquiries] = useState([]);
   const [businesses, setBusinesses] = useState([]);
+  const [businessesLoading, setBusinessesLoading] = useState(true);
   const [events, setEvents] = useState([]);
   const [partners, setPartners] = useState([]);
   const [resources, setResources] = useState([]);
@@ -562,14 +563,21 @@ const WriPartnershipPage = () => {
     fetchSurveyQuestions();
   }, []);
 
-  const fetchBusinesses = async (filters = {}) => {
+  const fetchBusinesses = async (filters = {}, retryCount = 0) => {
     try {
+      setBusinessesLoading(true);
       const params = new URLSearchParams(filters);
       const response = await fetch(`${API_URL}/api/wri/public/businesses?${params}`);
       const data = await response.json();
       setBusinesses(data);
     } catch (error) {
       console.error("Error fetching businesses:", error);
+      // Retry up to 3 times if failed
+      if (retryCount < 3) {
+        setTimeout(() => fetchBusinesses(filters, retryCount + 1), 1000 * (retryCount + 1));
+      }
+    } finally {
+      setBusinessesLoading(false);
     }
   };
 
@@ -1475,7 +1483,9 @@ const WriPartnershipPage = () => {
               </div>
             </div>
           </div>
-          {businesses.length === 0 ? (
+          {businessesLoading ? (
+            <p className="text-center py-8" style={{ color: "#065f46" }}>Loading businesses...</p>
+          ) : businesses.length === 0 ? (
             <p className="text-center py-8" style={{ color: "#065f46" }}>No businesses found matching your filters.</p>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

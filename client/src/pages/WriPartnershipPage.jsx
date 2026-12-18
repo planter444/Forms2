@@ -916,12 +916,12 @@ const WriPartnershipPage = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
-                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "350px" }}>
-                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0" style={{ backgroundColor: "#f0fdf4" }}>
+                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", height: "450px" }}>
+                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0" style={{ backgroundColor: "#dbeafe" }}>
                       {event.image_url ? (
-                        <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
+                        <img src={event.image_url} alt={event.title} className="h-full w-full object-cover" />
                       ) : (
-                        <div className="text-center" style={{ color: "#065f46" }}>
+                        <div className="text-center" style={{ color: "#1e40af" }}>
                           <svg className="w-16 h-16 mx-auto mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
@@ -951,7 +951,7 @@ const WriPartnershipPage = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-4 inline-block rounded-full px-6 py-2 text-sm font-semibold text-white transition hover:scale-105"
-                          style={{ backgroundColor: "#059669" }}
+                          style={{ backgroundColor: "#8bc046" }}
                         >
                           Event Details
                         </a>

@@ -916,10 +916,10 @@ const WriPartnershipPage = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
-                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", height: "450px" }}>
+                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
                     <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0" style={{ backgroundColor: "#dbeafe" }}>
                       {event.image_url ? (
-                        <img src={event.image_url} alt={event.title} className="h-full w-full object-cover" />
+                        <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
                       ) : (
                         <div className="text-center" style={{ color: "#1e40af" }}>
                           <svg className="w-16 h-16 mx-auto mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -944,7 +944,7 @@ const WriPartnershipPage = () => {
                         </svg>
                         {event.location}
                       </div>
-                      <p className="mt-3 text-sm flex-grow" style={{ color: "#064e3b" }}>{event.description}</p>
+                      <p className="mt-3 text-sm flex-grow whitespace-pre-wrap" style={{ color: "#064e3b" }}>{event.description}</p>
                       {event.registration_link && (
                         <a
                           href={event.registration_link}

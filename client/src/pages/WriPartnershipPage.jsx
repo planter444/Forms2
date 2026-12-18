@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ParticleBackground from "../components/ParticleBackground";
 import { Sun, Utensils, Battery, Building2, Briefcase, Microscope, Tv, DollarSign, Package, Wrench, Sprout, Droplets, Zap, Building, HandHeart, GraduationCap, Recycle, Car, Plug, Lightbulb, Activity, Globe, FileText } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL || ""; // Use proxy in dev, direct URL in production
 
 // Icon mapping for business types
 const iconMap = {
@@ -1511,7 +1511,12 @@ const WriPartnershipPage = () => {
           {businessesLoading ? (
             <p className="text-center py-8" style={{ color: "#065f46" }}>Loading businesses...</p>
           ) : businesses.length === 0 ? (
-            <p className="text-center py-8" style={{ color: "#065f46" }}>No businesses found matching your filters.</p>
+            <div className="text-center py-8">
+              <p style={{ color: "#065f46" }}>No businesses found matching your filters.</p>
+              <p className="text-xs mt-2" style={{ color: "#999" }}>
+                Debug: businesses state = {JSON.stringify(businesses).substring(0, 100)}...
+              </p>
+            </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {businesses.map((business) => (

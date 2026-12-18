@@ -568,7 +568,7 @@ const WriPartnershipPage = () => {
     fetchSurveyQuestions();
   }, []);
 
-  const fetchBusinesses = async (filters = {}, retryCount = 0) => {
+  const fetchBusinesses = async (filters = {}) => {
     try {
       setBusinessesLoading(true);
       // Only include non-empty filter values
@@ -587,14 +587,20 @@ const WriPartnershipPage = () => {
       const response = await fetch(url, {
         cache: 'no-store'
       });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       const data = await response.json();
-      setBusinesses(data);
+      // Only update state if we have valid data
+      if (Array.isArray(data)) {
+        setBusinesses(data);
+      } else {
+        console.error("Invalid data format received:", data);
+        setBusinesses([]);
+      }
     } catch (error) {
       console.error("Error fetching businesses:", error);
-      // Retry up to 3 times if failed
-      if (retryCount < 3) {
-        setTimeout(() => fetchBusinesses(filters, retryCount + 1), 1000 * (retryCount + 1));
-      }
+      setBusinesses([]);
     } finally {
       setBusinessesLoading(false);
     }

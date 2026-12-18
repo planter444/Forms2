@@ -175,6 +175,26 @@ const StaggeredItem = ({ children, settings, index, className = "", enabled = tr
   );
 };
 
+const AboutItem = ({ item, index }) => {
+  const [ref, inView] = useScrollReveal({ threshold: 0.2 });
+  
+  return (
+    <div
+      ref={ref}
+      className={`text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+    >
+      <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
+        {item.title || item}
+      </h3>
+      {item.description && (
+        <p className="text-base leading-relaxed" style={{ color: "#4b5563" }}>
+          {item.description}
+        </p>
+      )}
+    </div>
+  );
+};
+
 const AboutSection = ({ settings }) => {
   // Use settings from admin panel if available, otherwise use defaults
   const items = settings?.aboutItems || [
@@ -222,16 +242,7 @@ const AboutSection = ({ settings }) => {
       </div>
       <div className="space-y-8 max-w-4xl mx-auto">
         {items.map((item, index) => (
-          <div key={index} className="text-left">
-            <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
-              {item.title || item}
-            </h3>
-            {item.description && (
-              <p className="text-base leading-relaxed" style={{ color: "#4b5563" }}>
-                {item.description}
-              </p>
-            )}
-          </div>
+          <AboutItem key={index} item={item} index={index} />
         ))}
       </div>
     </div>
@@ -265,8 +276,10 @@ const WriNav = ({ settings, overHero = false }) => {
       if (currentY < 60) {
         setNavHidden(false);
       } else if (currentY > lastScrollY.current) {
+        // Scrolling down - hide nav
         setNavHidden(true);
       } else {
+        // Scrolling up - show nav
         setNavHidden(false);
       }
       lastScrollY.current = currentY;

@@ -573,6 +573,9 @@ const WriPartnershipPage = () => {
   const fetchBusinesses = async (filters = {}) => {
     try {
       setBusinessesLoading(true);
+      // Generate unique request ID for cache busting
+      const requestId = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      
       // Only include non-empty filter values
       const params = new URLSearchParams();
       Object.entries(filters).forEach(([key, value]) => {
@@ -580,13 +583,14 @@ const WriPartnershipPage = () => {
           params.append(key, value);
         }
       });
-      params.append('_', Date.now().toString()); // Aggressive cache-busting
+      params.append('_t', requestId);
+      params.append('_r', Math.random().toString(36).substr(2, 9));
+      
       const queryString = params.toString();
       const url = `${API_URL}/api/wri/public/businesses?${queryString}`;
       
       const response = await fetch(url, {
-        cache: 'no-cache',
-        method: 'GET'
+        cache: 'no-store'
       });
       
       if (!response.ok) {

@@ -29,7 +29,12 @@ router.get("/public/settings", async (req, res) => {
     const result = await pool.query("SELECT settings FROM site_settings WHERE id = 'default'");
     const settings = result.rows[0]?.settings || {};
     const wriSettings = settings.wri || {};
-    console.log("Fetched WRI settings from database:", wriSettings);
+    // Add cache-control headers to prevent caching
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    });
     res.json({ wri: wriSettings });
   } catch (error) {
     console.error("Error fetching WRI settings:", error);
@@ -678,6 +683,12 @@ router.get("/public/businesses", async (req, res) => {
     query += " ORDER BY created_at DESC";
     
     const result = await pool.query(query, params);
+    // Add cache-control headers to prevent caching
+    res.set({
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0'
+    });
     res.json(result.rows);
   } catch (error) {
     console.error("Error fetching WRI businesses:", error);

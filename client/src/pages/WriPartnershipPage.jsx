@@ -579,9 +579,18 @@ const WriPartnershipPage = () => {
         }
       });
       const queryString = params.toString();
-      const url = queryString ? `${API_URL}/api/wri/public/businesses?${queryString}` : `${API_URL}/api/wri/public/businesses`;
+      // Add timestamp to prevent caching
+      const timestamp = Date.now();
+      const url = queryString 
+        ? `${API_URL}/api/wri/public/businesses?${queryString}&_t=${timestamp}` 
+        : `${API_URL}/api/wri/public/businesses?_t=${timestamp}`;
       console.log("Fetching businesses from:", url);
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache'
+        }
+      });
       console.log("Response status:", response.status);
       const data = await response.json();
       console.log("Fetched businesses count:", data.length);

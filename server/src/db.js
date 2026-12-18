@@ -397,9 +397,14 @@ export const initializeDatabase = async () => {
         image_url TEXT DEFAULT '',
         registration_link TEXT DEFAULT '',
         status TEXT NOT NULL DEFAULT 'upcoming',
+        display_order INTEGER DEFAULT 0,
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
+    `);
+
+    await pool.query(`
+      ALTER TABLE wri_events ADD COLUMN IF NOT EXISTS display_order INTEGER DEFAULT 0;
     `);
 
     await pool.query(`

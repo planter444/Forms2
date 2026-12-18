@@ -775,7 +775,7 @@ router.get("/public/events", async (req, res) => {
       params.push(status);
     }
     
-    query += " ORDER BY event_date ASC";
+    query += " ORDER BY display_order ASC, event_date ASC";
     
     const result = await pool.query(query, params);
     res.json(result.rows);
@@ -787,7 +787,7 @@ router.get("/public/events", async (req, res) => {
 
 router.get("/admin/events", async (req, res) => {
   try {
-    const result = await pool.query("SELECT * FROM wri_events ORDER BY event_date DESC");
+    const result = await pool.query("SELECT * FROM wri_events ORDER BY display_order ASC, event_date DESC");
     res.json(result.rows);
   } catch (error) {
     console.error("Error fetching WRI events:", error);
@@ -797,17 +797,17 @@ router.get("/admin/events", async (req, res) => {
 
 router.post("/admin/events", async (req, res) => {
   try {
-    const { title, event_date, location, description, image_url, registration_link, status } = req.body;
+    const { title, event_date, location, description, image_url, registration_link, status, display_order } = req.body;
     
     if (!title || !event_date || !location) {
       return res.status(400).json({ error: "Missing required fields" });
     }
     
     const result = await pool.query(
-      `INSERT INTO wri_events (title, event_date, location, description, image_url, registration_link, status)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+      `INSERT INTO wri_events (title, event_date, location, description, image_url, registration_link, status, display_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING *`,
-      [title, event_date, location, description || "", image_url || "", registration_link || "", status || "upcoming"]
+      [title, event_date, location, description || "", image_url || "", registration_link || "", status || "upcoming", display_order || 0]
     );
     
     res.status(201).json(result.rows[0]);
@@ -820,13 +820,13 @@ router.post("/admin/events", async (req, res) => {
 router.put("/admin/events/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, event_date, location, description, image_url, registration_link, status } = req.body;
+    const { title, event_date, location, description, image_url, registration_link, status, display_order } = req.body;
     
     const result = await pool.query(
       `UPDATE wri_events 
-       SET title = $1, event_date = $2, location = $3, description = $4, image_url = $5, registration_link = $6, status = $7, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $8 RETURNING *`,
-      [title, event_date, location, description || "", image_url || "", registration_link || "", status || "upcoming", id]
+       SET title = $1, event_date = $2, location = $3, description = $4, image_url = $5, registration_link = $6, status = $7, display_order = $8, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $9 RETURNING *`,
+      [title, event_date, location, description || "", image_url || "", registration_link || "", status || "upcoming", display_order || 0, id]
     );
     
     if (!result.rowCount) {

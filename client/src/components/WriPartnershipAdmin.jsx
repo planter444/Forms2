@@ -174,7 +174,8 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
     location: "",
     description: "",
     registration_link: "",
-    image_url: ""
+    image_url: "",
+    display_order: 0
   });
   const [eventImageFile, setEventImageFile] = useState(null);
 
@@ -988,7 +989,7 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
       });
       if (response.ok) {
         setNotice(editingItem ? "Event updated" : "Event created");
-        setEventForm({ title: "", event_date: "", location: "", description: "", registration_link: "", image_url: "" });
+        setEventForm({ title: "", event_date: "", location: "", description: "", registration_link: "", image_url: "", display_order: 0 });
         setEventImageFile(null);
         setEditingItem(null);
         fetchEvents();
@@ -2321,6 +2322,14 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                 <option value="upcoming">Upcoming</option>
                 <option value="past">Past</option>
               </select>
+              <input
+                type="number"
+                placeholder="Display Order (lower shows first)"
+                value={eventForm.display_order}
+                onChange={(e) => setEventForm({ ...eventForm, display_order: parseInt(e.target.value) || 0 })}
+                className="w-full rounded-lg border px-3 py-2 text-sm"
+                style={{ borderColor: palette.borderColor, backgroundColor: palette.surfaceMuted }}
+              />
               <button
                 type="button"
                 onClick={handleSaveEvent}
@@ -2342,7 +2351,8 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                       description: "",
                       image_url: "",
                       registration_link: "",
-                      status: "upcoming"
+                      status: "upcoming",
+                      display_order: 0
                     });
                   }}
                   className="w-full rounded-lg border py-2 text-sm font-semibold"
@@ -2358,7 +2368,7 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="font-medium" style={{ color: palette.textColor }}>{event.title}</p>
-                      <p className="text-xs" style={{ color: palette.mutedTextColor }}>{formatDate(event.event_date)} • {event.location}</p>
+                      <p className="text-xs" style={{ color: palette.mutedTextColor }}>{formatDate(event.event_date)} • {event.location} • Order: {event.display_order ?? 0}</p>
                     </div>
                     <div className="flex gap-2">
                       <button

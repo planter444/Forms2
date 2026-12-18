@@ -917,9 +917,14 @@ const WriPartnershipPage = () => {
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
                   <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
-                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0" style={{ backgroundColor: "#dbeafe" }}>
+                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#dbeafe" }}>
                       {event.image_url ? (
-                        <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
+                        <>
+                          <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
+                          <div className="absolute inset-0 pointer-events-none" style={{
+                            background: 'radial-gradient(circle at center, transparent 30%, #dbeafe 100%)'
+                          }} />
+                        </>
                       ) : (
                         <div className="text-center" style={{ color: "#1e40af" }}>
                           <svg className="w-16 h-16 mx-auto mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -315,8 +315,8 @@ const WriNav = ({ settings, overHero = false }) => {
       >
         <header
           id="top"
-          className={`mx-auto ${overHero ? "max-w-6xl" : "max-w-5xl"} rounded-2xl border shadow-lg transition-transform duration-300 ${overHero ? "md:mt-3 lg:mt-4" : ""}`}
-          style={{ ...glassStyle, transform: navHidden ? "translateY(-150%)" : "translateY(0)" }}
+          className={`mx-auto ${overHero ? "max-w-6xl" : "max-w-5xl"} rounded-2xl border shadow-lg`}
+          style={{ ...glassStyle }}
         >
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             <span className="text-lg md:text-xl font-bold whitespace-nowrap" style={{ color: primaryColor }}>
@@ -925,7 +925,7 @@ const WriPartnershipPage = () => {
 
               return (
                 <StaggeredItem key={area.id} settings={settings} index={index} enabled={false}>
-                  <div className="rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-all hover:scale-105 flex flex-col" style={{ backgroundColor: color.bg, borderColor: color.border, minHeight: "200px" }}>
+                  <div className="rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-shadow hover:scale-105 flex flex-col" style={{ backgroundColor: color.bg, borderColor: color.border, minHeight: "200px" }}>
                     <div className={`flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'} md:justify-start`} style={{ color: color.text }}>
                       {getIcon(area.title)}
                     </div>
@@ -953,7 +953,7 @@ const WriPartnershipPage = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
-                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
+                  <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
                     <div className="h-48 overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "transparent" }}>
                       {event.image_url ? (
                         <>
@@ -1059,11 +1059,14 @@ const WriPartnershipPage = () => {
 
       <section id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-5 lg:gap-0 relative">
+            {/* Vertical separator line */}
+            <div className="hidden lg:block absolute left-3/5 top-0 bottom-0 w-px bg-gray-200 z-10"></div>
+            
             {/* Survey Section - Left (60%) */}
-            <div className="lg:col-span-3 lg:pl-8">
+            <div className="lg:col-span-3 lg:pr-12">
               {!surveyStarted ? (
-                <div className="text-center lg:text-left">
+                <div className="text-center">
                   <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#064e3b" }}>KEREA Survey</h2>
                   <p className="text-lg mb-2" style={{ color: "#065f46" }}>
                     Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
@@ -1071,7 +1074,7 @@ const WriPartnershipPage = () => {
                   <p className="text-sm mb-8" style={{ color: "#065f46" }}>
                     Estimated completion time: 5–7 minutes
                   </p>
-                  <div className="flex justify-center lg:justify-center lg:ml-auto lg:mr-auto lg:w-2/3">
+                  <div className="flex justify-center">
                     <button
                       onClick={() => setSurveyStarted(true)}
                       className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
@@ -1084,7 +1087,7 @@ const WriPartnershipPage = () => {
                 </div>
               ) : (
                 <>
-                  <div className="mb-8 text-center lg:text-left">
+                  <div className="mb-8 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>KEREA Survey</h2>
                     <p className="mt-4 text-lg" style={{ color: "#065f46" }}>
                       Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
@@ -1258,7 +1261,7 @@ const WriPartnershipPage = () => {
 
             {/* Support Section - Right (40%) */}
             {settings?.support?.enabled !== false && (
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2 lg:pl-12">
                 <div className="rounded-2xl border p-6 h-full flex flex-col sticky top-24" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
                   <div className="text-center mb-6">
                     <svg className="w-12 h-12 mx-auto mb-3" style={{ color: "#8bc046" }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1337,7 +1340,7 @@ const WriPartnershipPage = () => {
               <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
                 {partners.map((partner, index) => (
                   <StaggeredItem key={partner.id} settings={settings} index={index} enabled={false}>
-                    <div className="flex-shrink-0 w-64 snap-center rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-all flex flex-col items-center justify-center text-center" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
+                    <div className="flex-shrink-0 w-64 snap-center rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col items-center justify-center text-center" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
                       <div className="h-24 w-24 flex items-center justify-center rounded-full" style={{ backgroundColor: "#f0fdf4" }}>
                         {partner.logo_url ? (
                           <img src={partner.logo_url} alt={partner.name} className="h-20 w-20 object-contain" />
@@ -1382,7 +1385,7 @@ const WriPartnershipPage = () => {
             <div className="grid gap-6 md:grid-cols-2">
               {resources.map((resource, index) => (
                 <StaggeredItem key={resource.id} settings={settings} index={index} enabled={false}>
-                  <div className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-lg transition-all" style={{ borderColor: "#a7f3d0" }}>
+                  <div className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-lg transition-shadow" style={{ borderColor: "#a7f3d0" }}>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: "#f0fdf4", color: "#065f46" }}>
@@ -1526,7 +1529,7 @@ const WriPartnershipPage = () => {
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {businesses.map((business) => (
-                <div key={business.id} className="rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-all" style={{ backgroundColor: "#f0fdf4", borderColor: "#a7f3d0" }}>
+                <div key={business.id} className="rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-shadow" style={{ backgroundColor: "#f0fdf4", borderColor: "#a7f3d0" }}>
                   {business.logo_url ? (
                     <img src={business.logo_url} alt={business.name} className="h-20 w-20 object-contain" />
                   ) : business.icon_name ? (

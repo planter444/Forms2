@@ -222,18 +222,16 @@ const AboutSection = ({ settings }) => {
       </div>
       <div className="space-y-8 max-w-4xl mx-auto">
         {items.map((item, index) => (
-          <StaggeredItem key={index} settings={settings} index={index} enabled={true} customStaggerDelay={settings?.animation?.cardStaggerDelay || 300}>
-            <div className="text-left">
-              <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
-                {item.title || item}
-              </h3>
-              {item.description && (
-                <p className="text-base leading-relaxed" style={{ color: "#4b5563" }}>
-                  {item.description}
-                </p>
-              )}
-            </div>
-          </StaggeredItem>
+          <div key={index} className="text-left">
+            <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
+              {item.title || item}
+            </h3>
+            {item.description && (
+              <p className="text-base leading-relaxed" style={{ color: "#4b5563" }}>
+                {item.description}
+              </p>
+            )}
+          </div>
         ))}
       </div>
     </div>
@@ -821,13 +819,13 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <AnimatedSection id="about" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
+      <section id="about" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <AboutSection settings={settings} />
         </div>
-      </AnimatedSection>
+      </section>
 
-      <AnimatedSection id="areas" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff" }} settings={settings}>
+      <section id="areas" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Technology & Business Areas</h2>
@@ -935,9 +933,9 @@ const WriPartnershipPage = () => {
             })}
           </div>
         </div>
-      </AnimatedSection>
+      </section>
 
-      <AnimatedSection id="events" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff" }} settings={settings}>
+      <section id="events" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Events</h2>
@@ -1053,15 +1051,15 @@ const WriPartnershipPage = () => {
             </div>
           )}
         </div>
-      </AnimatedSection>
+      </section>
 
-      <AnimatedSection id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
+      <section id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
             {/* Survey Section - Left (60%) */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 lg:pl-8">
               {!surveyStarted ? (
-                <div>
+                <div className="text-center lg:text-left">
                   <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#064e3b" }}>KEREA Survey</h2>
                   <p className="text-lg mb-2" style={{ color: "#065f46" }}>
                     Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
@@ -1069,18 +1067,20 @@ const WriPartnershipPage = () => {
                   <p className="text-sm mb-8" style={{ color: "#065f46" }}>
                     Estimated completion time: 5–7 minutes
                   </p>
-                  <button
-                    onClick={() => setSurveyStarted(true)}
-                    className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
-                    style={{ backgroundColor: "#8bc046", animation: "breathe 2s ease-in-out infinite" }}
-                  >
-                    <span className="relative z-10">Start Now</span>
-                    <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-white opacity-50" style={{ animation: "borderSpin 2s linear infinite" }}></div>
-                  </button>
+                  <div className="flex justify-center lg:justify-start">
+                    <button
+                      onClick={() => setSurveyStarted(true)}
+                      className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
+                      style={{ backgroundColor: "#8bc046", animation: "breathe 2s ease-in-out infinite" }}
+                    >
+                      <span className="relative z-10">Start Now</span>
+                      <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-white opacity-50" style={{ animation: "borderSpin 2s linear infinite" }}></div>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <>
-                  <div className="mb-8">
+                  <div className="mb-8 text-center lg:text-left">
                     <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>KEREA Survey</h2>
                     <p className="mt-4 text-lg" style={{ color: "#065f46" }}>
                       Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
@@ -1282,7 +1282,7 @@ const WriPartnershipPage = () => {
             )}
           </div>
         </div>
-      </AnimatedSection>
+      </section>
 
       {showSuccessPopup && (
         <div className="fixed inset-0 flex items-center justify-center z-50" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
@@ -1318,7 +1318,7 @@ const WriPartnershipPage = () => {
         </div>
       )}
 
-      <AnimatedSection id="partners" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
+      <section id="partners" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Partners & Stakeholders</h2>
@@ -1362,9 +1362,9 @@ const WriPartnershipPage = () => {
             </div>
           )}
         </div>
-      </AnimatedSection>
+      </section>
 
-      <AnimatedSection id="resources" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff" }} settings={settings}>
+      <section id="resources" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Resources</h2>
@@ -1424,9 +1424,9 @@ const WriPartnershipPage = () => {
             </div>
           )}
         </div>
-      </AnimatedSection>
+      </section>
 
-      <section id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
+      <section id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Business Database</h2>

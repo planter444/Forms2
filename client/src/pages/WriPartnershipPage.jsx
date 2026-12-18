@@ -205,6 +205,10 @@ const AboutSection = ({ settings }) => {
     {
       title: "Renewable Energy Collaboration",
       description: "Joint research, development and deployment of clean energy solutions, including pilot projects, demonstration sites, and policy dialogues that advance Kenya's renewable energy agenda."
+    },
+    {
+      title: "Technology Partnership & B2B Opportunities",
+      description: "This platform creates comprehensive opportunities for Kenyan businesses to partner with Chinese technology providers, investors, and manufacturers. Through our business database, companies can showcase their capabilities, explore joint ventures, licensing agreements, distribution partnerships, and technology transfer arrangements. The partnership facilitates market access for Chinese clean energy technologies in Kenya while enabling Kenyan enterprises to access world-class solutions, funding mechanisms, and technical expertise to scale their operations and contribute to Kenya's renewable energy targets."
     }
   ];
 
@@ -739,13 +743,6 @@ const WriPartnershipPage = () => {
 
   return (
     <div style={{ color: "#064e3b" }}>
-      {settings?.patterns?.enabled !== false && (
-        <ParticleBackground 
-          color={settings?.patterns?.color || "#059669"}
-          opacity={(settings?.patterns?.opacity || 30) / 100}
-          thickness={settings?.patterns?.thickness || 1}
-        />
-      )}
       <WriNav settings={settings} overHero={overHero} />
 
       <section 
@@ -940,29 +937,6 @@ const WriPartnershipPage = () => {
         </div>
       </AnimatedSection>
 
-      <AnimatedSection id="opportunities" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>B2B Opportunities</h2>
-            <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#065f46" }}>
-              Discover the types of partnership and business opportunities available through this platform.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {b2bOpportunities.map((opportunity, index) => (
-              <StaggeredItem key={index} settings={settings} index={index} enabled={true} customStaggerDelay={settings?.animation?.cardStaggerDelay || 500}>
-                <div className="flex items-center space-x-3 rounded-2xl bg-white p-4 shadow-sm hover:shadow-md transition-all">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full text-white font-bold text-lg" style={{ backgroundColor: "#059669" }}>
-                    {index + 1}
-                  </div>
-                  <span className="text-sm md:text-base font-medium" style={{ color: "#064e3b" }}>{opportunity}</span>
-                </div>
-              </StaggeredItem>
-            ))}
-          </div>
-        </div>
-      </AnimatedSection>
-
       <AnimatedSection id="events" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff" }} settings={settings}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
@@ -1082,204 +1056,233 @@ const WriPartnershipPage = () => {
       </AnimatedSection>
 
       <AnimatedSection id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
-        <div className="mx-auto max-w-4xl">
-          {!surveyStarted ? (
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#064e3b" }}>KEREA Survey</h2>
-              <p className="text-lg mb-2" style={{ color: "#065f46" }}>
-                Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
-              </p>
-              <p className="text-sm mb-8" style={{ color: "#065f46" }}>
-                Estimated completion time: 5–7 minutes
-              </p>
-              <button
-                onClick={() => setSurveyStarted(true)}
-                className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
-                style={{ backgroundColor: "#059669", animation: "breathe 2s ease-in-out infinite" }}
-              >
-                <span className="relative z-10">Start Now</span>
-                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-white opacity-50" style={{ animation: "borderSpin 2s linear infinite" }}></div>
-              </button>
-            </div>
-          ) : (
-            <>
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>KEREA Survey</h2>
-                <p className="mt-4 text-lg" style={{ color: "#065f46" }}>
-                  Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
-                </p>
-              </div>
-
-              <form onSubmit={handleSurveySubmit} className="space-y-8">
-              {surveyQuestions && surveyQuestions.length > 0 ? (() => {
-                // Group questions by section_order
-                const groupedQuestions = {};
-                surveyQuestions.forEach(q => {
-                  if (!groupedQuestions[q.section_order]) {
-                    groupedQuestions[q.section_order] = [];
-                  }
-                  groupedQuestions[q.section_order].push(q);
-                });
-
-                return Object.entries(groupedQuestions).map(([sectionNum, questions]) => (
-                  <StaggeredItem key={`section-${sectionNum}`} settings={settings} index={parseInt(sectionNum) - 1} enabled={false}>
-                    <div className="rounded-2xl border p-6" style={{ backgroundColor: "#f0fdf4", borderColor: "#a7f3d0" }}>
-                      <h3 className="text-xl font-semibold mb-4" style={{ color: "#064e3b" }}>Section {sectionNum}</h3>
-                      <div className="space-y-4">
-                        {questions.map((question, qIndex) => (
-                          <div key={question.id}>
-                            <label className="block text-sm font-medium mb-2" style={{ color: "#064e3b" }}>
-                              {question.question_text} {question.required && "*"}
-                            </label>
-                            {question.question_type === "text" && (
-                              <input
-                                type="text"
-                                required={question.required}
-                                value={surveyForm[`question_${question.id}`] || ""}
-                                onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
-                                className="w-full rounded-lg border px-3 py-2"
-                                style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                              />
-                            )}
-                            {question.question_type === "email" && (
-                              <input
-                                type="email"
-                                required={question.required}
-                                value={surveyForm[`question_${question.id}`] || ""}
-                                onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
-                                className="w-full rounded-lg border px-3 py-2"
-                                style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                              />
-                            )}
-                            {question.question_type === "tel" && (
-                              <input
-                                type="tel"
-                                required={question.required}
-                                value={surveyForm[`question_${question.id}`] || ""}
-                                onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
-                                className="w-full rounded-lg border px-3 py-2"
-                                style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                              />
-                            )}
-                            {question.question_type === "textarea" && (
-                              <textarea
-                                required={question.required}
-                                value={surveyForm[`question_${question.id}`] || ""}
-                                onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
-                                className="w-full rounded-lg border px-3 py-2"
-                                style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                                rows={3}
-                              />
-                            )}
-                            {question.question_type === "radio" && (
-                              <div className="space-y-2">
-                                {question.options.map((option, optIndex) => (
-                                  <label key={optIndex} className="flex items-center gap-2 text-sm" style={{ color: "#065f46" }}>
-                                    <input
-                                      type="radio"
-                                      name={`question_${question.id}`}
-                                      required={question.required}
-                                      checked={surveyForm[`question_${question.id}`] === option}
-                                      onChange={() => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: option })}
-                                    />
-                                    {option}
-                                  </label>
-                                ))}
-                                {surveyForm[`question_${question.id}`] === "Other" && (
-                                  <textarea
-                                    placeholder="Please specify"
-                                    value={surveyForm[`question_${question.id}_other`] || ""}
-                                    onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}_other`]: e.target.value })}
-                                    className="mt-2 w-full rounded-lg border px-3 py-2 text-sm"
-                                    style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                                    rows={2}
-                                  />
-                                )}
-                              </div>
-                            )}
-                            {question.question_type === "checkbox" && (
-                              <div className="space-y-2">
-                                {question.options.map((option, optIndex) => (
-                                  <label key={optIndex} className="flex items-center gap-2 text-sm" style={{ color: "#065f46" }}>
-                                    <input
-                                      type="checkbox"
-                                      checked={Array.isArray(surveyForm[`question_${question.id}`]) ? surveyForm[`question_${question.id}`].includes(option) : false}
-                                      onChange={() => {
-                                        const currentValues = Array.isArray(surveyForm[`question_${question.id}`]) ? surveyForm[`question_${question.id}`] : [];
-                                        if (currentValues.includes(option)) {
-                                          setSurveyForm({ ...surveyForm, [`question_${question.id}`]: currentValues.filter(v => v !== option) });
-                                        } else {
-                                          setSurveyForm({ ...surveyForm, [`question_${question.id}`]: [...currentValues, option] });
-                                        }
-                                      }}
-                                    />
-                                    {option}
-                                  </label>
-                                ))}
-                                {Array.isArray(surveyForm[`question_${question.id}`]) && surveyForm[`question_${question.id}`].includes("Other") && (
-                                  <textarea
-                                    placeholder="Please specify"
-                                    value={surveyForm[`question_${question.id}_other`] || ""}
-                                    onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}_other`]: e.target.value })}
-                                    className="mt-2 w-full rounded-lg border px-3 py-2 text-sm"
-                                    style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
-                                    rows={2}
-                                  />
-                                )}
-                              </div>
-                            )}
-                            {question.question_type === "scale" && (
-                              <div className="space-y-2">
-                                <div className="flex items-center gap-4">
-                                  <span className="text-sm" style={{ color: "#065f46" }}>1 (Lowest)</span>
-                                  <input
-                                    type="range"
-                                    min="1"
-                                    max="10"
-                                    required={question.required}
-                                    value={surveyForm[`question_${question.id}`] || 5}
-                                    onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: parseInt(e.target.value) })}
-                                    className="flex-1"
-                                  />
-                                  <span className="text-sm" style={{ color: "#065f46" }}>10 (Highest)</span>
-                                </div>
-                                <div className="text-center font-bold" style={{ color: "#064e3b" }}>
-                                  {surveyForm[`question_${question.id}`] || 5}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </StaggeredItem>
-                ));
-              })() : (
-                <div className="text-center py-8" style={{ color: "#065f46" }}>
-                  Loading survey questions...
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
+            {/* Survey Section - Left (60%) */}
+            <div className="lg:col-span-3">
+              {!surveyStarted ? (
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#064e3b" }}>KEREA Survey</h2>
+                  <p className="text-lg mb-2" style={{ color: "#065f46" }}>
+                    Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
+                  </p>
+                  <p className="text-sm mb-8" style={{ color: "#065f46" }}>
+                    Estimated completion time: 5–7 minutes
+                  </p>
+                  <button
+                    onClick={() => setSurveyStarted(true)}
+                    className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
+                    style={{ backgroundColor: "#8bc046", animation: "breathe 2s ease-in-out infinite" }}
+                  >
+                    <span className="relative z-10">Start Now</span>
+                    <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-white opacity-50" style={{ animation: "borderSpin 2s linear infinite" }}></div>
+                  </button>
                 </div>
-              )}
+              ) : (
+                <>
+                  <div className="mb-8">
+                    <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>KEREA Survey</h2>
+                    <p className="mt-4 text-lg" style={{ color: "#065f46" }}>
+                      Kenya Renewable Energy Association Survey on Kenya–China Business & Partnership Engagement
+                    </p>
+                  </div>
 
-              <StaggeredItem settings={settings} index={4} enabled={false}>
-                <button
-                type="submit"
-                disabled={surveySubmitting}
-                className="w-full rounded-full py-3 text-lg font-semibold text-white disabled:opacity-50 transition hover:scale-105"
-                style={{ backgroundColor: "#059669" }}
-              >
-                {surveySubmitting ? "Submitting..." : "Submit Survey"}
-              </button>
-              </StaggeredItem>
-            </form>
-            </>
-          )}
+                  <form onSubmit={handleSurveySubmit} className="space-y-8">
+                    {surveyQuestions && surveyQuestions.length > 0 ? (() => {
+                      // Group questions by section_order
+                      const groupedQuestions = {};
+                      surveyQuestions.forEach(q => {
+                        if (!groupedQuestions[q.section_order]) {
+                          groupedQuestions[q.section_order] = [];
+                        }
+                        groupedQuestions[q.section_order].push(q);
+                      });
+
+                      return Object.entries(groupedQuestions).map(([sectionNum, questions]) => (
+                        <StaggeredItem key={`section-${sectionNum}`} settings={settings} index={parseInt(sectionNum) - 1} enabled={false}>
+                          <div className="rounded-2xl border p-6" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
+                            <h3 className="text-xl font-semibold mb-4" style={{ color: "#064e3b" }}>Section {sectionNum}</h3>
+                            <div className="space-y-4">
+                              {questions.map((question) => (
+                                <div key={question.id}>
+                                  <label className="block text-sm font-medium mb-2" style={{ color: "#064e3b" }}>
+                                    {question.question_text} {question.required && "*"}
+                                  </label>
+                                  {question.question_type === "text" && (
+                                    <input
+                                      type="text"
+                                      required={question.required}
+                                      value={surveyForm[`question_${question.id}`] || ""}
+                                      onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
+                                      className="w-full rounded-lg border px-3 py-2"
+                                      style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                    />
+                                  )}
+                                  {question.question_type === "email" && (
+                                    <input
+                                      type="email"
+                                      required={question.required}
+                                      value={surveyForm[`question_${question.id}`] || ""}
+                                      onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
+                                      className="w-full rounded-lg border px-3 py-2"
+                                      style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                    />
+                                  )}
+                                  {question.question_type === "tel" && (
+                                    <input
+                                      type="tel"
+                                      required={question.required}
+                                      value={surveyForm[`question_${question.id}`] || ""}
+                                      onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
+                                      className="w-full rounded-lg border px-3 py-2"
+                                      style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                    />
+                                  )}
+                                  {question.question_type === "textarea" && (
+                                    <textarea
+                                      required={question.required}
+                                      value={surveyForm[`question_${question.id}`] || ""}
+                                      onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: e.target.value })}
+                                      className="w-full rounded-lg border px-3 py-2"
+                                      style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                      rows={3}
+                                    />
+                                  )}
+                                  {question.question_type === "radio" && (
+                                    <div className="space-y-2">
+                                      {question.options.map((option, optIndex) => (
+                                        <label key={optIndex} className="flex items-center gap-2 text-sm" style={{ color: "#065f46" }}>
+                                          <input
+                                            type="radio"
+                                            name={`question_${question.id}`}
+                                            required={question.required}
+                                            checked={surveyForm[`question_${question.id}`] === option}
+                                            onChange={() => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: option })}
+                                          />
+                                          {option}
+                                        </label>
+                                      ))}
+                                      {surveyForm[`question_${question.id}`] === "Other" && (
+                                        <textarea
+                                          placeholder="Please specify"
+                                          value={surveyForm[`question_${question.id}_other`] || ""}
+                                          onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}_other`]: e.target.value })}
+                                          className="mt-2 w-full rounded-lg border px-3 py-2 text-sm"
+                                          style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                          rows={2}
+                                        />
+                                      )}
+                                    </div>
+                                  )}
+                                  {question.question_type === "checkbox" && (
+                                    <div className="space-y-2">
+                                      {question.options.map((option, optIndex) => (
+                                        <label key={optIndex} className="flex items-center gap-2 text-sm" style={{ color: "#065f46" }}>
+                                          <input
+                                            type="checkbox"
+                                            checked={Array.isArray(surveyForm[`question_${question.id}`]) ? surveyForm[`question_${question.id}`].includes(option) : false}
+                                            onChange={() => {
+                                              const currentValues = Array.isArray(surveyForm[`question_${question.id}`]) ? surveyForm[`question_${question.id}`] : [];
+                                              if (currentValues.includes(option)) {
+                                                setSurveyForm({ ...surveyForm, [`question_${question.id}`]: currentValues.filter(v => v !== option) });
+                                              } else {
+                                                setSurveyForm({ ...surveyForm, [`question_${question.id}`]: [...currentValues, option] });
+                                              }
+                                            }}
+                                          />
+                                          {option}
+                                        </label>
+                                      ))}
+                                      {Array.isArray(surveyForm[`question_${question.id}`]) && surveyForm[`question_${question.id}`].includes("Other") && (
+                                        <textarea
+                                          placeholder="Please specify"
+                                          value={surveyForm[`question_${question.id}_other`] || ""}
+                                          onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}_other`]: e.target.value })}
+                                          className="mt-2 w-full rounded-lg border px-3 py-2 text-sm"
+                                          style={{ borderColor: "#a7f3d0", backgroundColor: "#ffffff" }}
+                                          rows={2}
+                                        />
+                                      )}
+                                    </div>
+                                  )}
+                                  {question.question_type === "scale" && (
+                                    <div className="space-y-2">
+                                      <div className="flex items-center gap-4">
+                                        <span className="text-sm" style={{ color: "#065f46" }}>1 (Lowest)</span>
+                                        <input
+                                          type="range"
+                                          min="1"
+                                          max="10"
+                                          required={question.required}
+                                          value={surveyForm[`question_${question.id}`] || 5}
+                                          onChange={(e) => setSurveyForm({ ...surveyForm, [`question_${question.id}`]: parseInt(e.target.value) })}
+                                          className="flex-1"
+                                        />
+                                        <span className="text-sm" style={{ color: "#065f46" }}>10 (Highest)</span>
+                                      </div>
+                                      <div className="text-center font-bold" style={{ color: "#064e3b" }}>
+                                        {surveyForm[`question_${question.id}`] || 5}
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </StaggeredItem>
+                      ));
+                    })() : (
+                      <div className="text-center py-8" style={{ color: "#065f46" }}>
+                        Loading survey questions...
+                      </div>
+                    )}
+
+                    <StaggeredItem settings={settings} index={4} enabled={false}>
+                      <button
+                        type="submit"
+                        disabled={surveySubmitting}
+                        className="w-full rounded-full py-3 text-lg font-semibold text-white disabled:opacity-50 transition hover:scale-105"
+                        style={{ backgroundColor: "#8bc046" }}
+                      >
+                        {surveySubmitting ? "Submitting..." : "Submit Survey"}
+                      </button>
+                    </StaggeredItem>
+                  </form>
+                </>
+              )}
+            </div>
+
+            {/* Support Section - Right (40%) */}
+            {settings?.support?.enabled !== false && (
+              <div className="lg:col-span-2">
+                <div className="rounded-2xl border p-6 h-full flex flex-col sticky top-24" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
+                  <div className="text-center mb-6">
+                    <svg className="w-12 h-12 mx-auto mb-3" style={{ color: "#8bc046" }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>Need Support?</h3>
+                    <p className="text-sm" style={{ color: "#065f46" }}>
+                      Have questions or need assistance? Reach out to us directly.
+                    </p>
+                  </div>
+                  <div className="flex-1 flex flex-col justify-end">
+                    <p className="text-center text-sm mb-4" style={{ color: "#065f46" }}>
+                      Send us an email for general inquiries or support
+                    </p>
+                    <a
+                      href={`mailto:${settings?.support?.email || "info@kerea.org"}`}
+                      className="block w-full text-center px-6 py-3 rounded-full font-bold text-white transition hover:scale-105"
+                      style={{ backgroundColor: "#8bc046" }}
+                    >
+                      {settings?.support?.email || "info@kerea.org"}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </AnimatedSection>
-
-      {showSuccessPopup && (
-        <div className="fixed inset-0 flex items-center justify-center z-50" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
-          <div className="rounded-2xl border p-8 text-center max-w-md mx-4" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
-            <svg className="w-16 h-16 mx-auto mb-4" style={{ color: "#059669" }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <h3 className="text-2xl font-semibold mb-2" style={{ color: "#064e3b" }}>Thank You!</h3>
@@ -1308,35 +1311,6 @@ const WriPartnershipPage = () => {
             </div>
           </div>
         </div>
-      )}
-
-      {settings?.support?.enabled !== false && (
-        <AnimatedSection id="support" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff" }} settings={settings}>
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Need Support?</h2>
-              <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#065f46" }}>
-                Have questions or need assistance? Reach out to us directly.
-              </p>
-            </div>
-            <div className="rounded-2xl border p-8 text-center" style={{ backgroundColor: "#f0fdf4", borderColor: "#a7f3d0" }}>
-              <svg className="w-16 h-16 mx-auto mb-4" style={{ color: "#059669" }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <h3 className="text-2xl font-semibold mb-2" style={{ color: "#064e3b" }}>Contact Us</h3>
-              <p className="mb-6" style={{ color: "#065f46" }}>
-                Send us an email for general inquiries or support
-              </p>
-              <a
-                href={`mailto:${settings?.support?.email || "info@kerea.org"}`}
-                className="inline-block px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
-                style={{ backgroundColor: "#059669" }}
-              >
-                {settings?.support?.email || "info@kerea.org"}
-              </a>
-            </div>
-          </div>
-        </AnimatedSection>
       )}
 
       <AnimatedSection id="partners" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>

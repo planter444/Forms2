@@ -584,18 +584,10 @@ const WriPartnershipPage = () => {
       const url = queryString 
         ? `${API_URL}/api/wri/public/businesses?${queryString}&_t=${timestamp}` 
         : `${API_URL}/api/wri/public/businesses?_t=${timestamp}`;
-      console.log("Fetching businesses from:", url);
       const response = await fetch(url, {
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache'
-        }
+        cache: 'no-store'
       });
-      console.log("Response status:", response.status);
-      console.log("Response ok:", response.ok);
       const data = await response.json();
-      console.log("Fetched businesses count:", data.length);
-      console.log("Fetched businesses data:", JSON.stringify(data).substring(0, 200));
       setBusinesses(data);
     } catch (error) {
       console.error("Error fetching businesses:", error);
@@ -1513,12 +1505,7 @@ const WriPartnershipPage = () => {
           {businessesLoading ? (
             <p className="text-center py-8" style={{ color: "#065f46" }}>Loading businesses...</p>
           ) : businesses.length === 0 ? (
-            <div className="text-center py-8">
-              <p style={{ color: "#065f46" }}>No businesses found matching your filters.</p>
-              <p className="text-xs mt-2" style={{ color: "#999" }}>
-                Debug: businesses state = {JSON.stringify(businesses).substring(0, 100)}...
-              </p>
-            </div>
+            <p className="text-center py-8" style={{ color: "#065f46" }}>No businesses found matching your filters.</p>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {businesses.map((business) => (

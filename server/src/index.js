@@ -33,6 +33,8 @@ const port = process.env.PORT || 4000;
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 const allowedOrigins = [
   clientUrl,
+  "https://kereaforms.netlify.app",
+  "https://www.kereaforms.netlify.app",
   ...(process.env.CLIENT_URLS || "")
     .split(",")
     .map((origin) => origin.trim())

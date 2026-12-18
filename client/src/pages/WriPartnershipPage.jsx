@@ -538,7 +538,6 @@ const WriPartnershipPage = () => {
       try {
         const response = await fetch(`${API_URL}/api/wri/public/settings`);
         const data = await response.json();
-        console.log("Fetched WRI settings:", data);
         
         // The API returns { wri: { hero: {...} } }
         if (data.wri) {
@@ -553,16 +552,21 @@ const WriPartnershipPage = () => {
     fetchPartners();
     fetchResources();
 
-    // Scroll detection for navigation color change
+    // Scroll detection for navigation color change - throttled for performance
+    let scrollTimeout;
     const handleScroll = () => {
-      const heroSection = document.getElementById('hero');
-      if (heroSection) {
-        const heroRect = heroSection.getBoundingClientRect();
-        const heroBottom = heroRect.bottom;
-        const heroTop = heroRect.top;
-        // Consider over hero if hero section is still visible in viewport
-        setOverHero(heroBottom > 0 && heroTop < window.innerHeight);
-      }
+      if (scrollTimeout) return;
+      scrollTimeout = setTimeout(() => {
+        scrollTimeout = null;
+        const heroSection = document.getElementById('hero');
+        if (heroSection) {
+          const heroRect = heroSection.getBoundingClientRect();
+          const heroBottom = heroRect.bottom;
+          const heroTop = heroRect.top;
+          // Consider over hero if hero section is still visible in viewport
+          setOverHero(heroBottom > 0 && heroTop < window.innerHeight);
+        }
+      }, 16); // ~60fps throttle
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -819,13 +823,13 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <section id="about" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
+      <section id="about" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <AboutSection settings={settings} />
         </div>
       </section>
 
-      <section id="areas" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
+      <section id="areas" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Technology & Business Areas</h2>
@@ -935,7 +939,7 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <section id="events" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
+      <section id="events" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Events</h2>
@@ -1053,7 +1057,7 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <section id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
+      <section id="survey" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
             {/* Survey Section - Left (60%) */}
@@ -1067,7 +1071,7 @@ const WriPartnershipPage = () => {
                   <p className="text-sm mb-8" style={{ color: "#065f46" }}>
                     Estimated completion time: 5–7 minutes
                   </p>
-                  <div className="flex justify-center lg:justify-start">
+                  <div className="flex justify-center lg:justify-center lg:ml-auto lg:mr-auto lg:w-2/3">
                     <button
                       onClick={() => setSurveyStarted(true)}
                       className="relative px-8 py-4 rounded-full font-bold text-white transition hover:scale-105 shadow-xl"
@@ -1318,7 +1322,7 @@ const WriPartnershipPage = () => {
         </div>
       )}
 
-      <section id="partners" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
+      <section id="partners" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Partners & Stakeholders</h2>
@@ -1364,7 +1368,7 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <section id="resources" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
+      <section id="resources" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Resources</h2>
@@ -1426,7 +1430,7 @@ const WriPartnershipPage = () => {
         </div>
       </section>
 
-      <section id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#ffffff", scrollMarginTop: "80px" }}>
+      <section id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Business Database</h2>

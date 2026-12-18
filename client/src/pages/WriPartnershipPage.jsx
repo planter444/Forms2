@@ -917,10 +917,10 @@ const WriPartnershipPage = () => {
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
                   <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
-                    <div className="h-48 overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#000" }}>
+                    <div className="h-48 overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "transparent" }}>
                       {event.image_url ? (
                         <>
-                          {/* Blurred background image - covers entire container */}
+                          {/* Blurred background image - covers entire container with vibrant colors */}
                           <img 
                             src={event.image_url} 
                             alt="" 
@@ -931,28 +931,25 @@ const WriPartnershipPage = () => {
                               width: '100%',
                               height: '100%',
                               objectFit: 'cover',
-                              filter: 'blur(30px)',
-                              transform: 'scale(1.5)',
-                              opacity: 0.8
+                              filter: 'blur(25px)',
+                              transform: 'scale(1.3)'
                             }}
                           />
-                          {/* Subtle dark overlay for better contrast */}
-                          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.2)' }} />
                           {/* Foreground sharp image - centered and preserves aspect ratio */}
                           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <img 
                               src={event.image_url} 
                               alt={event.title} 
-                              style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', width: 'auto', height: 'auto' }}
+                              style={{ maxWidth: '85%', maxHeight: '85%', objectFit: 'contain', width: 'auto', height: 'auto' }}
                             />
                           </div>
                         </>
                       ) : (
-                        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                          <svg className="w-16 h-16 mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: "#1e40af" }}>
+                        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#e0f2f1' }}>
+                          <svg className="w-16 h-16 mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: "#065f46" }}>
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
-                          <p className="text-sm opacity-50" style={{ color: "#1e40af" }}>Event Image</p>
+                          <p className="text-sm opacity-50" style={{ color: "#065f46" }}>Event Image</p>
                         </div>
                       )}
                     </div>

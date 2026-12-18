@@ -1,8 +1,36 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import ParticleBackground from "../components/ParticleBackground";
+import { Sun, Utensils, Battery, Building2, Briefcase, Microscope, Tv, DollarSign, Package, Wrench, Sprout, Droplets, Zap, Building, HandHeart, GraduationCap, Recycle, Car, Plug, Lightbulb, Activity, Globe, FileText } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
+// Icon mapping for business types
+const iconMap = {
+  solar: Sun,
+  cooking: Utensils,
+  battery: Battery,
+  factory: Building2,
+  consulting: Briefcase,
+  research: Microscope,
+  media: Tv,
+  finance: DollarSign,
+  distribution: Package,
+  installation: Wrench,
+  agriculture: Sprout,
+  water: Droplets,
+  electrical: Zap,
+  government: Building,
+  ngo: HandHeart,
+  university: GraduationCap,
+  biogas: Recycle,
+  mobility: Car,
+  grid: Plug,
+  pure: Lightbulb,
+  efficiency: Activity,
+  crosscutting: Globe,
+  default: FileText
+};
 
 // Add animation styles
 const animationStyles = `
@@ -1401,12 +1429,15 @@ const WriPartnershipPage = () => {
                   {business.logo_url ? (
                     <img src={business.logo_url} alt={business.name} className="h-20 w-20 object-contain" />
                   ) : business.icon_name ? (
-                    <div className="h-20 w-20 flex items-center justify-center rounded-xl text-4xl" style={{ backgroundColor: "#e0f2f1" }}>
-                      {{solar: '☀️', cooking: '🍳', battery: '🔋', factory: '🏭', consulting: '💼', research: '🔬', media: '📺', finance: '💰', distribution: '📦', installation: '🔧', agriculture: '🌾', water: '💧', electrical: '⚡', government: '🏛️', ngo: '🤝', university: '🎓', biogas: '♻️', mobility: '🚗', grid: '🔌', pure: '⚡', efficiency: '♻️', crosscutting: '🌐', default: '📋'}[business.icon_name] || '📋'}
+                    <div className="h-20 w-20 flex items-center justify-center rounded-xl" style={{ backgroundColor: "#e0f2f1" }}>
+                      {(() => {
+                        const IconComponent = iconMap[business.icon_name] || iconMap.default;
+                        return <IconComponent size={48} style={{ color: "#000000" }} />;
+                      })()}
                     </div>
                   ) : (
-                    <div className="h-20 w-20 flex items-center justify-center rounded-xl text-4xl" style={{ backgroundColor: "#e0f2f1" }}>
-                      📋
+                    <div className="h-20 w-20 flex items-center justify-center rounded-xl" style={{ backgroundColor: "#e0f2f1" }}>
+                      <FileText size={48} style={{ color: "#000000" }} />
                     </div>
                   )}
                   <h3 className="mt-4 text-lg font-semibold" style={{ color: "#064e3b" }}>{business.name}</h3>

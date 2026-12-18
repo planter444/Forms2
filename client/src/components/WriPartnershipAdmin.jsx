@@ -1,8 +1,62 @@
 import { useEffect, useState } from "react";
 import WriHeroAdminSimple from "./WriHeroAdminSimple.jsx";
 import WriRealHeroAdmin from "./WriRealHeroAdmin.jsx";
+import { Sun, Utensils, Battery, Building2, Briefcase, Microscope, Tv, DollarSign, Package, Wrench, Sprout, Droplets, Zap, Building, HandHeart, GraduationCap, Recycle, Car, Plug, Lightbulb, Activity, Globe, FileText } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
+// Icon mapping for business types
+const iconMap = {
+  solar: Sun,
+  cooking: Utensils,
+  battery: Battery,
+  factory: Building2,
+  consulting: Briefcase,
+  research: Microscope,
+  media: Tv,
+  finance: DollarSign,
+  distribution: Package,
+  installation: Wrench,
+  agriculture: Sprout,
+  water: Droplets,
+  electrical: Zap,
+  government: Building,
+  ngo: HandHeart,
+  university: GraduationCap,
+  biogas: Recycle,
+  mobility: Car,
+  grid: Plug,
+  pure: Lightbulb,
+  efficiency: Activity,
+  crosscutting: Globe,
+  default: FileText
+};
+
+const iconLabels = {
+  solar: "Solar Energy",
+  cooking: "Clean Cooking",
+  battery: "Energy Storage",
+  factory: "Manufacturing",
+  consulting: "Consultancy",
+  research: "Research & Innovation",
+  media: "Media",
+  finance: "Financing & Investment",
+  distribution: "Distribution & Supply",
+  installation: "Installation & EPC",
+  agriculture: "Agriculture",
+  water: "Water & Pumping",
+  electrical: "Electrical",
+  government: "Government",
+  ngo: "NGO/Non-profit",
+  university: "University",
+  biogas: "Biogas",
+  mobility: "E-Mobility",
+  grid: "Mini-Grids",
+  pure: "PURE",
+  efficiency: "Energy Efficiency",
+  crosscutting: "Cross-cutting",
+  default: "Default"
+};
 
 const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
   const [activeSubTab, setActiveSubTab] = useState("hero");
@@ -1687,34 +1741,17 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
                     style={{ borderColor: palette.borderColor, backgroundColor: palette.surfaceMuted }}
                   >
                     <option value="">Select an icon</option>
-                    <option value="solar">☀️ Solar Energy</option>
-                    <option value="cooking">🍳 Clean Cooking</option>
-                    <option value="battery">🔋 Energy Storage</option>
-                    <option value="factory">🏭 Manufacturing</option>
-                    <option value="consulting">💼 Consultancy</option>
-                    <option value="research">🔬 Research & Innovation</option>
-                    <option value="media">📺 Media</option>
-                    <option value="finance">💰 Financing & Investment</option>
-                    <option value="distribution">📦 Distribution & Supply</option>
-                    <option value="installation">🔧 Installation & EPC</option>
-                    <option value="agriculture">🌾 Agriculture</option>
-                    <option value="water">💧 Water & Pumping</option>
-                    <option value="electrical">⚡ Electrical</option>
-                    <option value="government">🏛️ Government</option>
-                    <option value="ngo">🤝 NGO/Non-profit</option>
-                    <option value="university">🎓 University</option>
-                    <option value="biogas">♻️ Biogas</option>
-                    <option value="mobility">🚗 E-Mobility</option>
-                    <option value="grid">🔌 Mini-Grids</option>
-                    <option value="pure">⚡ PURE</option>
-                    <option value="efficiency">♻️ Energy Efficiency</option>
-                    <option value="crosscutting">🌐 Cross-cutting</option>
-                    <option value="default">📋 Default</option>
+                    {Object.entries(iconLabels).map(([key, label]) => (
+                      <option key={key} value={key}>{label}</option>
+                    ))}
                   </select>
                   {businessForm.icon_name && (
-                    <span className="text-2xl" title={businessForm.icon_name}>
-                      {{solar: '☀️', cooking: '🍳', battery: '🔋', factory: '🏭', consulting: '💼', research: '🔬', media: '📺', finance: '💰', distribution: '📦', installation: '🔧', agriculture: '🌾', water: '💧', electrical: '⚡', government: '🏛️', ngo: '🤝', university: '🎓', biogas: '♻️', mobility: '🚗', grid: '🔌', pure: '⚡', efficiency: '♻️', crosscutting: '🌐', default: '📋'}[businessForm.icon_name] || '📋'}
-                    </span>
+                    <div className="h-10 w-10 flex items-center justify-center rounded-lg" style={{ backgroundColor: palette.surfaceMuted }}>
+                      {(() => {
+                        const IconComponent = iconMap[businessForm.icon_name] || iconMap.default;
+                        return <IconComponent size={24} style={{ color: "#000000" }} />;
+                      })()}
+                    </div>
                   )}
                 </div>
               </div>
@@ -1767,10 +1804,26 @@ const WriPartnershipAdmin = ({ token, palette, setNotice, setError }) => {
               {businesses && Array.isArray(businesses) && businesses.map((business) => (
                 <div key={business.id} className="rounded-lg border p-3" style={{ borderColor: palette.borderColor }}>
                   <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-medium" style={{ color: palette.textColor }}>{business.name}</p>
-                      <p className="text-xs" style={{ color: palette.mutedTextColor }}>{business.country} • {business.technology}</p>
-                      <p className="text-xs" style={{ color: palette.mutedTextColor }}>{business.organisation_type}</p>
+                    <div className="flex items-start gap-3">
+                      {business.logo_url ? (
+                        <img src={business.logo_url} alt={business.name} className="h-10 w-10 object-contain rounded" />
+                      ) : business.icon_name ? (
+                        <div className="h-10 w-10 flex items-center justify-center rounded-lg" style={{ backgroundColor: palette.surfaceMuted }}>
+                          {(() => {
+                            const IconComponent = iconMap[business.icon_name] || iconMap.default;
+                            return <IconComponent size={20} style={{ color: "#000000" }} />;
+                          })()}
+                        </div>
+                      ) : (
+                        <div className="h-10 w-10 flex items-center justify-center rounded-lg" style={{ backgroundColor: palette.surfaceMuted }}>
+                          <FileText size={20} style={{ color: "#000000" }} />
+                        </div>
+                      )}
+                      <div>
+                        <p className="font-medium" style={{ color: palette.textColor }}>{business.name}</p>
+                        <p className="text-xs" style={{ color: palette.mutedTextColor }}>{business.country} • {business.technology}</p>
+                        <p className="text-xs" style={{ color: palette.mutedTextColor }}>{business.organisation_type}</p>
+                      </div>
                     </div>
                     <div className="flex gap-2">
                       <button

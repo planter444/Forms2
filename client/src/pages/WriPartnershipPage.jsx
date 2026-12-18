@@ -592,8 +592,10 @@ const WriPartnershipPage = () => {
         }
       });
       console.log("Response status:", response.status);
+      console.log("Response ok:", response.ok);
       const data = await response.json();
       console.log("Fetched businesses count:", data.length);
+      console.log("Fetched businesses data:", JSON.stringify(data).substring(0, 200));
       setBusinesses(data);
     } catch (error) {
       console.error("Error fetching businesses:", error);

@@ -180,31 +180,31 @@ const AboutSection = ({ settings }) => {
   const items = settings?.aboutItems || [
     {
       title: "Kenya–China B2B Linkages",
-      description: "Building direct business-to-business connections between Kenyan and Chinese enterprises."
+      description: "Building direct business-to-business connections between Kenyan and Chinese enterprises to foster trade, investment, and knowledge exchange across the renewable energy sector."
     },
     {
       title: "Technology Transfer",
-      description: "Sharing knowledge, skills and innovations to accelerate clean energy adoption."
+      description: "Sharing knowledge, skills and innovations to accelerate clean energy adoption through collaborative research, training programs, and technical assistance between Kenya and China."
     },
     {
       title: "Investment Opportunities",
-      description: "Attracting and facilitating cross-border investment in renewable energy projects."
+      description: "Attracting and facilitating cross-border investment in renewable energy projects, connecting Chinese capital with Kenyan market opportunities for solar, wind, and other clean energy solutions."
     },
     {
       title: "Local Manufacturing & Assembly",
-      description: "Promoting local production and assembly of renewable energy technologies."
+      description: "Promoting local production and assembly of renewable energy technologies to reduce costs, create jobs, and build Kenya's manufacturing capacity in the clean energy sector."
     },
     {
       title: "Skills Development",
-      description: "Building technical capacity and expertise through training and partnerships."
+      description: "Building technical capacity and expertise through training programs, workshops, and partnerships that develop local talent in renewable energy installation, maintenance, and management."
     },
     {
       title: "Standards & Quality Assurance",
-      description: "Ensuring products meet international standards for safety and efficiency."
+      description: "Ensuring products meet international standards for safety and efficiency through collaborative certification processes, quality control frameworks, and technical guidelines."
     },
     {
       title: "Renewable Energy Collaboration",
-      description: "Joint research, development and deployment of clean energy solutions."
+      description: "Joint research, development and deployment of clean energy solutions, including pilot projects, demonstration sites, and policy dialogues that advance Kenya's renewable energy agenda."
     }
   ];
 
@@ -216,41 +216,21 @@ const AboutSection = ({ settings }) => {
           The Kenya–China Renewable Energy Partnership focuses on strengthening collaboration across key areas:
         </p>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => {
-          const colors = [
-            { bg: "#f0fdf4", border: "#a7f3d0", text: "#065f46", accent: "#8bc046" },
-            { bg: "#eff6ff", border: "#bfdbfe", text: "#1d4ed8", accent: "#3b82f6" },
-            { bg: "#ffffff", border: "#e5e7eb", text: "#15803d", accent: "#22c55e" },
-            { bg: "#f7fee7", border: "#d9f99d", text: "#3f6212", accent: "#84cc16" },
-            { bg: "#f0f9ff", border: "#bae6fd", text: "#0c4a6e", accent: "#06b6d4" },
-            { bg: "#fafaf9", border: "#e7e5e4", text: "#15803d", accent: "#65a30d" },
-            { bg: "#ecfdf5", border: "#a7f3d0", text: "#065f46", accent: "#059669" }
-          ];
-          const color = colors[index % colors.length];
-
-          return (
-            <StaggeredItem key={index} settings={settings} index={index} enabled={true} customStaggerDelay={settings?.animation?.cardStaggerDelay || 500}>
-              <div className="border p-6 shadow-sm rounded-2xl h-full transition hover:shadow-lg" style={{ backgroundColor: color.bg, borderColor: color.border }}>
-                <div className="flex items-start gap-3">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: color.accent }}>
-                    <span className="text-white font-bold text-lg">{index + 1}</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg mb-2" style={{ color: color.text }}>
-                      {item.title || item}
-                    </h3>
-                    {item.description && (
-                      <p className="text-sm leading-relaxed" style={{ color: "#4b5563" }}>
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </StaggeredItem>
-          );
-        })}
+      <div className="space-y-8 max-w-4xl mx-auto">
+        {items.map((item, index) => (
+          <StaggeredItem key={index} settings={settings} index={index} enabled={true} customStaggerDelay={settings?.animation?.cardStaggerDelay || 300}>
+            <div className="text-left">
+              <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
+                {item.title || item}
+              </h3>
+              {item.description && (
+                <p className="text-base leading-relaxed" style={{ color: "#4b5563" }}>
+                  {item.description}
+                </p>
+              )}
+            </div>
+          </StaggeredItem>
+        ))}
       </div>
     </div>
   );

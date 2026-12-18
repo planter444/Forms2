@@ -552,8 +552,14 @@ const WriPartnershipPage = () => {
   }, []);
 
   useEffect(() => {
-    fetchBusinesses(businessFilters);
-  }, [businessFilters]);
+    fetchBusinesses({
+      country: businessFilters.country,
+      technology: businessFilters.technology,
+      organisation_type: businessFilters.organisation_type,
+      nature_of_business: businessFilters.nature_of_business,
+      partnership_interest: businessFilters.partnership_interest
+    });
+  }, [businessFilters.country, businessFilters.technology, businessFilters.organisation_type, businessFilters.nature_of_business, businessFilters.partnership_interest]);
 
   useEffect(() => {
     fetchEvents();
@@ -574,8 +580,11 @@ const WriPartnershipPage = () => {
       });
       const queryString = params.toString();
       const url = queryString ? `${API_URL}/api/wri/public/businesses?${queryString}` : `${API_URL}/api/wri/public/businesses`;
+      console.log("Fetching businesses from:", url);
       const response = await fetch(url);
+      console.log("Response status:", response.status);
       const data = await response.json();
+      console.log("Fetched businesses count:", data.length);
       setBusinesses(data);
     } catch (error) {
       console.error("Error fetching businesses:", error);

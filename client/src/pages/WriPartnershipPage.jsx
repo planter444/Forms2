@@ -1065,7 +1065,7 @@ const WriPartnershipPage = () => {
                       <p className="mt-3 text-sm flex-grow whitespace-pre-wrap" style={{ color: "#064e3b" }}>{event.description}</p>
                       {event.registration_link && (
                         <a
-                          href={event.registration_link}
+                          href={event.registration_link.startsWith("http") ? event.registration_link : `https://${event.registration_link}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="mt-4 inline-block rounded-full px-6 py-2 text-sm font-semibold text-white transition hover:scale-105"
@@ -1366,24 +1366,24 @@ const WriPartnershipPage = () => {
               <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
                 {partners.map((partner, index) => (
                   <StaggeredItem key={partner.id} settings={settings} index={index} enabled={false}>
-                    <div className="flex-shrink-0 w-64 snap-center rounded-2xl border p-6 shadow-sm hover:shadow-lg transition-shadow flex flex-col items-center justify-center text-center" style={{ backgroundColor: "#ffffff", borderColor: "#a7f3d0" }}>
-                      <div className="h-24 w-24 flex items-center justify-center rounded-full" style={{ backgroundColor: "#f0fdf4" }}>
+                    <div className="flex-shrink-0 w-64 snap-center flex flex-col items-center justify-center text-center px-4">
+                      <div className="h-36 w-36 flex items-center justify-center">
                         {partner.logo_url ? (
-                          <img src={partner.logo_url} alt={partner.name} className="h-20 w-20 object-contain" />
+                          <img src={partner.logo_url} alt={partner.name} className="h-32 w-32 object-contain" />
                         ) : (
-                          <svg className="w-12 h-12" style={{ color: "#065f46", opacity: 0.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <svg className="w-16 h-16" style={{ color: "#065f46", opacity: 0.5 }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                           </svg>
                         )}
                       </div>
-                      <h3 className="mt-4 font-semibold" style={{ color: "#064e3b" }}>{partner.name}</h3>
+                      <h3 className="mt-5 font-semibold text-lg" style={{ color: "#064e3b" }}>{partner.name}</h3>
                       {partner.website_url && (
                         <a
-                          href={partner.website_url}
+                          href={partner.website_url.startsWith("http") ? partner.website_url : `https://${partner.website_url}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 inline-block rounded-full px-4 py-2 text-sm font-medium text-white transition hover:scale-105"
-                          style={{ backgroundColor: "#059669" }}
+                          className="mt-3 text-sm font-medium underline underline-offset-4 transition hover:opacity-70"
+                          style={{ color: "#065f46" }}
                         >
                           Visit Website
                         </a>
@@ -1437,7 +1437,7 @@ const WriPartnershipPage = () => {
                         )}
                         {resource.external_url && (
                           <a
-                            href={resource.external_url}
+                            href={resource.external_url.startsWith("http") ? resource.external_url : `https://${resource.external_url}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:scale-105"
@@ -1577,7 +1577,7 @@ const WriPartnershipPage = () => {
                   <p className="mt-2" style={{ color: "#064e3b" }}>{business.description}</p>
                   {business.website_url && (
                     <a
-                      href={business.website_url}
+                      href={business.website_url.startsWith("http") ? business.website_url : `https://${business.website_url}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-block rounded-full px-6 py-2 text-sm font-semibold text-white transition hover:scale-105"
@@ -1608,7 +1608,7 @@ const WriPartnershipPage = () => {
                 {settings?.quickLinks?.map((link, index) => (
                   <li key={index}>
                     <a
-                      href={link.url}
+                      href={/^(https?:|mailto:|#|\/)/.test(link.url) ? link.url : `https://${link.url}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="transition hover:opacity-80"

@@ -917,16 +917,28 @@ const WriPartnershipPage = () => {
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
                   <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
-                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#dbeafe" }}>
+                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#1e3a8a" }}>
                       {event.image_url ? (
                         <>
-                          <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
-                          <div className="absolute inset-0 pointer-events-none" style={{
-                            WebkitMaskImage: 'radial-gradient(circle at center, transparent 60%, black 100%)',
-                            maskImage: 'radial-gradient(circle at center, transparent 60%, black 100%)',
-                            backdropFilter: 'blur(8px)',
-                            WebkitBackdropFilter: 'blur(8px)'
-                          }} />
+                          {/* Blurred background image */}
+                          <img 
+                            src={event.image_url} 
+                            alt="" 
+                            className="absolute inset-0 w-full h-full object-cover"
+                            style={{ 
+                              filter: 'blur(20px)', 
+                              transform: 'scale(1.2)',
+                              opacity: 0.7
+                            }}
+                          />
+                          {/* Dark overlay for contrast */}
+                          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }} />
+                          {/* Foreground sharp image */}
+                          <img 
+                            src={event.image_url} 
+                            alt={event.title} 
+                            className="relative z-10 h-full w-full object-contain"
+                          />
                         </>
                       ) : (
                         <div className="text-center" style={{ color: "#1e40af" }}>

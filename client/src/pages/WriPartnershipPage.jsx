@@ -531,7 +531,6 @@ const WriPartnershipPage = () => {
       }
     };
     loadSettings();
-    fetchBusinesses();
     fetchEvents();
     fetchPartners();
     fetchResources();
@@ -566,8 +565,16 @@ const WriPartnershipPage = () => {
   const fetchBusinesses = async (filters = {}, retryCount = 0) => {
     try {
       setBusinessesLoading(true);
-      const params = new URLSearchParams(filters);
-      const response = await fetch(`${API_URL}/api/wri/public/businesses?${params}`);
+      // Only include non-empty filter values
+      const params = new URLSearchParams();
+      Object.entries(filters).forEach(([key, value]) => {
+        if (value && value.trim() !== "") {
+          params.append(key, value);
+        }
+      });
+      const queryString = params.toString();
+      const url = queryString ? `${API_URL}/api/wri/public/businesses?${queryString}` : `${API_URL}/api/wri/public/businesses`;
+      const response = await fetch(url);
       const data = await response.json();
       setBusinesses(data);
     } catch (error) {

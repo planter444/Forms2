@@ -552,13 +552,15 @@ const WriPartnershipPage = () => {
   }, []);
 
   useEffect(() => {
-    fetchBusinesses({
-      country: businessFilters.country,
-      technology: businessFilters.technology,
-      organisation_type: businessFilters.organisation_type,
-      nature_of_business: businessFilters.nature_of_business,
-      partnership_interest: businessFilters.partnership_interest
-    });
+    // Always fetch businesses on mount
+    fetchBusinesses();
+  }, []); // Empty dependency - only run on mount
+
+  useEffect(() => {
+    // Refetch when filters change (but not on initial mount to avoid double fetch)
+    if (businessFilters.country || businessFilters.technology || businessFilters.organisation_type || businessFilters.nature_of_business || businessFilters.partnership_interest) {
+      fetchBusinesses(businessFilters);
+    }
   }, [businessFilters.country, businessFilters.technology, businessFilters.organisation_type, businessFilters.nature_of_business, businessFilters.partnership_interest]);
 
   useEffect(() => {

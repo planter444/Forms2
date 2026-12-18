@@ -920,7 +920,7 @@ const WriPartnershipPage = () => {
                     <div className="h-48 overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "transparent" }}>
                       {event.image_url ? (
                         <>
-                          {/* Blurred background image - covers entire container with vibrant colors */}
+                          {/* Blurred background image - covers entire container */}
                           <img 
                             src={event.image_url} 
                             alt="" 
@@ -935,14 +935,45 @@ const WriPartnershipPage = () => {
                               transform: 'scale(1.3)'
                             }}
                           />
-                          {/* Foreground sharp image - centered and preserves aspect ratio */}
-                          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <img 
-                              src={event.image_url} 
-                              alt={event.title} 
-                              style={{ maxWidth: '85%', maxHeight: '85%', objectFit: 'contain', width: 'auto', height: 'auto' }}
-                            />
-                          </div>
+                          {/* Foreground sharp image - fills one dimension based on aspect ratio */}
+                          <img 
+                            src={event.image_url} 
+                            alt={event.title} 
+                            style={{
+                              position: 'absolute',
+                              top: '50%',
+                              left: '50%',
+                              transform: 'translate(-50%, -50%)',
+                              maxWidth: '100%',
+                              maxHeight: '100%',
+                              width: 'auto',
+                              height: 'auto',
+                              objectFit: 'contain'
+                            }}
+                            onLoad={(e) => {
+                              const img = e.target;
+                              const container = img.parentElement;
+                              const containerWidth = container.offsetWidth;
+                              const containerHeight = container.offsetHeight;
+                              const imgWidth = img.naturalWidth;
+                              const imgHeight = img.naturalHeight;
+                              
+                              const containerAspect = containerWidth / containerHeight;
+                              const imgAspect = imgWidth / imgHeight;
+                              
+                              if (imgAspect > containerAspect) {
+                                // Landscape image - fill width, blur top/bottom
+                                img.style.width = '100%';
+                                img.style.height = 'auto';
+                                img.style.maxHeight = '100%';
+                              } else {
+                                // Portrait image - fill height, blur left/right
+                                img.style.height = '100%';
+                                img.style.width = 'auto';
+                                img.style.maxWidth = '100%';
+                              }
+                            }}
+                          />
                         </>
                       ) : (
                         <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#e0f2f1' }}>

@@ -917,35 +917,42 @@ const WriPartnershipPage = () => {
               {events.map((event, index) => (
                 <StaggeredItem key={event.id} settings={settings} index={index} enabled={false}>
                   <div className="rounded-2xl border bg-white shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col" style={{ borderColor: "#a7f3d0", minHeight: "400px" }}>
-                    <div className="h-48 flex items-center justify-center overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#1e3a8a" }}>
+                    <div className="h-48 overflow-hidden flex-shrink-0 relative" style={{ backgroundColor: "#000" }}>
                       {event.image_url ? (
                         <>
-                          {/* Blurred background image */}
+                          {/* Blurred background image - covers entire container */}
                           <img 
                             src={event.image_url} 
                             alt="" 
-                            className="absolute inset-0 w-full h-full object-cover"
-                            style={{ 
-                              filter: 'blur(20px)', 
-                              transform: 'scale(1.2)',
-                              opacity: 0.7
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              left: 0,
+                              width: '100%',
+                              height: '100%',
+                              objectFit: 'cover',
+                              filter: 'blur(30px)',
+                              transform: 'scale(1.5)',
+                              opacity: 0.8
                             }}
                           />
-                          {/* Dark overlay for contrast */}
-                          <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }} />
-                          {/* Foreground sharp image */}
-                          <img 
-                            src={event.image_url} 
-                            alt={event.title} 
-                            className="relative z-10 h-full w-full object-contain"
-                          />
+                          {/* Subtle dark overlay for better contrast */}
+                          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.2)' }} />
+                          {/* Foreground sharp image - centered and preserves aspect ratio */}
+                          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <img 
+                              src={event.image_url} 
+                              alt={event.title} 
+                              style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', width: 'auto', height: 'auto' }}
+                            />
+                          </div>
                         </>
                       ) : (
-                        <div className="text-center" style={{ color: "#1e40af" }}>
-                          <svg className="w-16 h-16 mx-auto mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                          <svg className="w-16 h-16 mb-2 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: "#1e40af" }}>
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
-                          <p className="text-sm opacity-50">Event Image</p>
+                          <p className="text-sm opacity-50" style={{ color: "#1e40af" }}>Event Image</p>
                         </div>
                       )}
                     </div>

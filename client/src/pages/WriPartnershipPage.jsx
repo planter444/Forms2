@@ -1427,7 +1427,7 @@ const WriPartnershipPage = () => {
         </div>
       </AnimatedSection>
 
-      <AnimatedSection id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4" }} settings={settings}>
+      <section id="business-database" className="py-16 md:py-24 px-4" style={{ backgroundColor: "#f0fdf4", scrollMarginTop: "80px" }}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#064e3b" }}>Business Database</h2>
@@ -1559,7 +1559,7 @@ const WriPartnershipPage = () => {
             </div>
           )}
         </div>
-      </AnimatedSection>
+      </section>
 
       <footer className="py-12 px-4" style={{ backgroundColor: "#064e3b", color: "#ffffff" }}>
         <div className="mx-auto max-w-6xl">

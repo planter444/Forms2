@@ -922,9 +922,10 @@ const WriPartnershipPage = () => {
                         <>
                           <img src={event.image_url} alt={event.title} className="h-full w-full object-contain" />
                           <div className="absolute inset-0 pointer-events-none" style={{
-                            backdropFilter: 'blur(2px)',
-                            WebkitBackdropFilter: 'blur(2px)',
-                            background: 'radial-gradient(circle at center, transparent 40%, rgba(219, 174, 254, 0.3) 100%)'
+                            WebkitMaskImage: 'radial-gradient(circle at center, transparent 60%, black 100%)',
+                            maskImage: 'radial-gradient(circle at center, transparent 60%, black 100%)',
+                            backdropFilter: 'blur(8px)',
+                            WebkitBackdropFilter: 'blur(8px)'
                           }} />
                         </>
                       ) : (

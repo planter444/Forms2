@@ -176,14 +176,36 @@ const StaggeredItem = ({ children, settings, index, className = "", enabled = tr
 };
 
 const AboutSection = ({ settings }) => {
-  const items = [
-    "Kenya–China B2B linkages",
-    "Technology transfer",
-    "Investment opportunities",
-    "Local manufacturing and assembly",
-    "Skills development",
-    "Standards and quality assurance",
-    "Renewable energy collaboration"
+  // Use settings from admin panel if available, otherwise use defaults
+  const items = settings?.aboutItems || [
+    {
+      title: "Kenya–China B2B Linkages",
+      description: "Building direct business-to-business connections between Kenyan and Chinese enterprises."
+    },
+    {
+      title: "Technology Transfer",
+      description: "Sharing knowledge, skills and innovations to accelerate clean energy adoption."
+    },
+    {
+      title: "Investment Opportunities",
+      description: "Attracting and facilitating cross-border investment in renewable energy projects."
+    },
+    {
+      title: "Local Manufacturing & Assembly",
+      description: "Promoting local production and assembly of renewable energy technologies."
+    },
+    {
+      title: "Skills Development",
+      description: "Building technical capacity and expertise through training and partnerships."
+    },
+    {
+      title: "Standards & Quality Assurance",
+      description: "Ensuring products meet international standards for safety and efficiency."
+    },
+    {
+      title: "Renewable Energy Collaboration",
+      description: "Joint research, development and deployment of clean energy solutions."
+    }
   ];
 
   return (
@@ -197,20 +219,34 @@ const AboutSection = ({ settings }) => {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const colors = [
-            { bg: "#f0fdf4", border: "#a7f3d0", text: "#065f46" },
-            { bg: "#eff6ff", border: "#bfdbfe", text: "#1d4ed8" },
-            { bg: "#ffffff", border: "#e5e7eb", text: "#15803d" },
-            { bg: "#f7fee7", border: "#d9f99d", text: "#3f6212" },
-            { bg: "#f0f9ff", border: "#bae6fd", text: "#0c4a6e" },
-            { bg: "#fafaf9", border: "#e7e5e4", text: "#15803d" },
-            { bg: "#ecfdf5", border: "#a7f3d0", text: "#065f46" }
+            { bg: "#f0fdf4", border: "#a7f3d0", text: "#065f46", accent: "#8bc046" },
+            { bg: "#eff6ff", border: "#bfdbfe", text: "#1d4ed8", accent: "#3b82f6" },
+            { bg: "#ffffff", border: "#e5e7eb", text: "#15803d", accent: "#22c55e" },
+            { bg: "#f7fee7", border: "#d9f99d", text: "#3f6212", accent: "#84cc16" },
+            { bg: "#f0f9ff", border: "#bae6fd", text: "#0c4a6e", accent: "#06b6d4" },
+            { bg: "#fafaf9", border: "#e7e5e4", text: "#15803d", accent: "#65a30d" },
+            { bg: "#ecfdf5", border: "#a7f3d0", text: "#065f46", accent: "#059669" }
           ];
           const color = colors[index % colors.length];
 
           return (
             <StaggeredItem key={index} settings={settings} index={index} enabled={true} customStaggerDelay={settings?.animation?.cardStaggerDelay || 500}>
-              <div className="border p-6 shadow-sm rounded-2xl" style={{ backgroundColor: color.bg, borderColor: color.border }}>
-                <p className="font-medium" style={{ color: color.text }}>{item}</p>
+              <div className="border p-6 shadow-sm rounded-2xl h-full transition hover:shadow-lg" style={{ backgroundColor: color.bg, borderColor: color.border }}>
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: color.accent }}>
+                    <span className="text-white font-bold text-lg">{index + 1}</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg mb-2" style={{ color: color.text }}>
+                      {item.title || item}
+                    </h3>
+                    {item.description && (
+                      <p className="text-sm leading-relaxed" style={{ color: "#4b5563" }}>
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
             </StaggeredItem>
           );
@@ -557,9 +593,13 @@ const WriPartnershipPage = () => {
   }, []); // Empty dependency - only run on mount
 
   useEffect(() => {
-    // Refetch when filters change (but not on initial mount to avoid double fetch)
-    if (businessFilters.country || businessFilters.technology || businessFilters.organisation_type || businessFilters.nature_of_business || businessFilters.partnership_interest) {
+    // Refetch when filters change, but only if at least one filter has a value
+    const hasFilters = businessFilters.country || businessFilters.technology || businessFilters.organisation_type || businessFilters.nature_of_business || businessFilters.partnership_interest;
+    if (hasFilters) {
       fetchBusinesses(businessFilters);
+    } else {
+      // If all filters are cleared, fetch all businesses
+      fetchBusinesses();
     }
   }, [businessFilters.country, businessFilters.technology, businessFilters.organisation_type, businessFilters.nature_of_business, businessFilters.partnership_interest]);
 

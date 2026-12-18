@@ -487,7 +487,7 @@ const WriPartnershipPage = () => {
   const [settings, setSettings] = useState(null);
   const [overHero, setOverHero] = useState(true);
   const [enquiries, setEnquiries] = useState([]);
-  const [businesses, setBusinesses] = useState([]);
+  const [businesses, setBusinesses] = useState(null); // Initialize as null instead of []
   const [businessesLoading, setBusinessesLoading] = useState(true);
   const [events, setEvents] = useState([]);
   const [partners, setPartners] = useState([]);
@@ -578,19 +578,21 @@ const WriPartnershipPage = () => {
           params.append(key, value);
         }
       });
+      params.append('_', Date.now().toString()); // Aggressive cache-busting
       const queryString = params.toString();
-      // Add timestamp to prevent caching
-      const timestamp = Date.now();
-      const url = queryString 
-        ? `${API_URL}/api/wri/public/businesses?${queryString}&_t=${timestamp}` 
-        : `${API_URL}/api/wri/public/businesses?_t=${timestamp}`;
+      const url = `${API_URL}/api/wri/public/businesses?${queryString}`;
+      
       const response = await fetch(url, {
-        cache: 'no-store'
+        cache: 'no-cache',
+        method: 'GET'
       });
+      
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
+      
       const data = await response.json();
+      
       // Only update state if we have valid data
       if (Array.isArray(data)) {
         setBusinesses(data);
@@ -1508,7 +1510,7 @@ const WriPartnershipPage = () => {
               </div>
             </div>
           </div>
-          {businessesLoading ? (
+          {businessesLoading || businesses === null ? (
             <p className="text-center py-8" style={{ color: "#065f46" }}>Loading businesses...</p>
           ) : businesses.length === 0 ? (
             <p className="text-center py-8" style={{ color: "#065f46" }}>No businesses found matching your filters.</p>

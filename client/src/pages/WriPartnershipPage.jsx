@@ -181,7 +181,7 @@ const AboutItem = ({ item, index }) => {
   return (
     <div
       ref={ref}
-      className={`text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`text-left transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <h3 className="text-xl font-semibold mb-2" style={{ color: "#064e3b" }}>
         {item.title || item}
@@ -271,18 +271,24 @@ const WriNav = ({ settings, overHero = false }) => {
   ];
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY < 60) {
-        setNavHidden(false);
-      } else if (currentY > lastScrollY.current) {
-        // Scrolling down - hide nav
-        setNavHidden(true);
-      } else {
-        // Scrolling up - show nav
-        setNavHidden(false);
-      }
-      lastScrollY.current = currentY;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        if (currentY < 60) {
+          setNavHidden(false);
+        } else if (currentY > lastScrollY.current) {
+          // Scrolling down - hide nav
+          setNavHidden(true);
+        } else {
+          // Scrolling up - show nav
+          setNavHidden(false);
+        }
+        lastScrollY.current = currentY;
+        ticking = false;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -294,7 +300,7 @@ const WriNav = ({ settings, overHero = false }) => {
     if (item.href) {
       const el = document.querySelector(item.href);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({ behavior: "auto" });
       }
     }
   };
@@ -324,7 +330,13 @@ const WriNav = ({ settings, overHero = false }) => {
       `}</style>
       <div
         className={`left-0 right-0 z-50 px-4 ${overHero ? "absolute" : "sticky"} top-3 md:top-0`}
-        style={{ paddingTop: overHero ? undefined : "0.5rem" }}
+        style={{
+          paddingTop: overHero ? undefined : "0.5rem",
+          transform: !overHero && navHidden ? "translateY(-140%)" : "translateY(0)",
+          transition: "transform 200ms ease",
+          pointerEvents: !overHero && navHidden ? "none" : "auto",
+          visibility: !overHero && navHidden ? "hidden" : "visible"
+        }}
       >
         <header
           id="top"
@@ -544,8 +556,8 @@ const WriPartnershipPage = () => {
     style.textContent = animationStyles;
     document.head.appendChild(style);
 
-    // Enable smooth scrolling
-    document.documentElement.style.scrollBehavior = 'smooth';
+    // Enable instant scrolling for smooth performance
+    document.documentElement.style.scrollBehavior = 'auto';
 
     const loadSettings = async () => {
       try {
@@ -577,7 +589,8 @@ const WriPartnershipPage = () => {
           const heroBottom = heroRect.bottom;
           const heroTop = heroRect.top;
           // Consider over hero if hero section is still visible in viewport
-          setOverHero(heroBottom > 0 && heroTop < window.innerHeight);
+          const isOverHero = heroBottom > 0 && heroTop < window.innerHeight;
+          setOverHero(prev => prev === isOverHero ? prev : isOverHero);
         }
       }, 16); // ~60fps throttle
     };
